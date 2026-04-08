@@ -1,0 +1,35 @@
+﻿@model ApnaPaymentGateway.Models.PaymentTransaction
+
+@{
+    ViewData["Title"] = "Payment Success";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow rounded-4 border-0">
+                <div class="card-body text-center p-5">
+                    <h2 class="text-success mb-4">Payment Successful</h2>
+
+                    @if (Model != null)
+                    {
+                        <p><strong>Order Id:</strong> @Model.OrderId</p>
+                        <p><strong>Payment Id:</strong> @Model.RazorpayPaymentId</p>
+                        <p><strong>Amount:</strong> ₹@Model.Amount</p>
+                        <p><strong>Status:</strong> @Model.Status</p>
+                        <p><strong>Name:</strong> @Model.CustomerName</p>
+                        <p><strong>Email:</strong> @Model.CustomerEmail</p>
+                        <p><strong>Paid At:</strong> @Model.PaidAt</p>
+                    }
+                    else
+                    {
+                        <p>Transaction not found.</p>
+                    }
+
+                    <a asp-action="Index" class="btn btn-primary mt-3">Pay Again</a>
+                    <a asp-action="List" class="btn btn-dark mt-3">View All Payments</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

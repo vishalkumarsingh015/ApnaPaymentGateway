@@ -1,0 +1,70 @@
+﻿@model List<ApnaPaymentGateway.Models.PaymentTransaction>
+
+@{
+    ViewData["Title"] = "Payment List";
+}
+
+<div class="container mt-4">
+    <div class="card shadow rounded-4 border-0">
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">Payment Transactions</h4>
+        </div>
+        <div class="card-body table-responsive">
+            <table class="table table-bordered table-striped align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Id</th>
+                        <th>Order Id</th>
+                        <th>Payment Id</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                        <th>Paid At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Id</td>
+                                <td>@item.OrderId</td>
+                                <td>@item.RazorpayPaymentId</td>
+                                <td>@item.CustomerName</td>
+                                <td>@item.CustomerEmail</td>
+                                <td>@item.CustomerPhone</td>
+                                <td>₹@item.Amount</td>
+                                <td>
+                                    @if (item.Status == "Paid")
+                                    {
+                                        <span class="badge bg-success">Paid</span>
+                                    }
+                                    else if (item.Status == "Failed")
+                                    {
+                                        <span class="badge bg-danger">Failed</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark">Created</span>
+                                    }
+                                </td>
+                                <td>@item.CreatedAt</td>
+                                <td>@item.PaidAt</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="10" class="text-center">No payment records found.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
